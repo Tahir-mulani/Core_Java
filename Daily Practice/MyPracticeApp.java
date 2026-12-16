@@ -1,3 +1,4 @@
+import java.util.Objects;
 class Student
 {
 	private int id;
@@ -8,16 +9,32 @@ class Student
 		this.name = name;
 	}
 	
-	public String toString()
+	@Override
+	public boolean equals(Object obj)
 	{
-		return "ID : "+this.id+"\nNAME : "+this.name;
+		if(this == obj)
+		{
+			return true;
+		}  
+		
+		if (!(obj instanceof Student other))
+            return false;
+		
+		return id == other.id;
+	}
+	
+	@Override
+	public int hashCode()
+	{
+		return Objects.hash(id);
 	}
 }
 public class MyPracticeApp
 {	
 	public static void main(String x[])
 	{	
-		Student student = new Student(101,"Tahir Mulani");
-		System.out.println(student);
+		Student s1 = new Student(101, "Tahir");
+		Student s2 = new Student(104, "Tahir");
+		System.out.println(s1.equals(s2));
 	}
 }
